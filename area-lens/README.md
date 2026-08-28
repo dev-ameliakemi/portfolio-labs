@@ -39,28 +39,28 @@ Bring neighbourhood-level intelligence forward, before the decision:
 
 ## What I Built
 
-A responsive, multi-page React application with realistic Nigerian data for nine
-Lagos neighbourhoods:
+A responsive, multi-page React application with a top-nav (Airbnb-style) layout
+and realistic Nigerian data for nine Lagos neighbourhoods:
 
-- **Home dashboard** — headline score summary, top-rated areas, live AI alerts,
-  and the fastest-improving area.
-- **Interactive map** — a stylised city map with **toggleable data layers**
-  (overall, safety, flood, electricity, traffic, transport, internet, noise,
-  water) that recolour the neighbourhood pins, plus a synced area preview.
+- **Explore Map (home)** — a full-screen **interactive Leaflet map** of Lagos
+  with **toggleable data layers** (overall, safety, flood, electricity, traffic,
+  transport, fibre, noise, water) that recolour the neighbourhood pins, and a
+  floating area card (score, key indicators, quick actions) for the selected
+  area.
 - **Area report** — an overall score, **16 neighbourhood indicators**, each with
   status, a 12-month trend sparkline, an AI prediction and a confidence meter;
   AI future predictions; a **commute simulator** (predicted times by driving,
   BRT, ride-hailing, cycling and walking); a **daily-living radar** across eight
   quality-of-life dimensions; nearby essentials; and a rental-trend chart.
-- **Compare** — two areas head-to-head across every indicator, with an AI
+- **Lifestyle Match** — pick priorities or a persona, and areas are ranked by a
+  compatibility score with matched highlights.
+- **Compare Areas** — two areas head-to-head across every indicator, with an AI
   recommendation summarising the trade-offs.
-- **For you (recommendations)** — pick priorities or a persona, and areas are
-  ranked by a compatibility score with matched highlights.
-- **Saved areas** — save neighbourhoods (persisted in the browser) and see
+- **Saved & Alerts** — save neighbourhoods (persisted in the browser) and see
   alerts for them, with a proper empty state.
 
-All charts (score rings, sparklines, the radar and the map) are hand-built with
-SVG — no charting or mapping dependency, so the app is fully self-contained.
+The charts (score rings, sparklines, the daily-living radar) are hand-built with
+SVG; the map uses Leaflet with OpenStreetMap/CARTO tiles.
 
 ## My Role
 
@@ -76,6 +76,7 @@ SVG — no charting or mapping dependency, so the app is fully self-contained.
 - Vite
 - Tailwind CSS
 - React Router
+- Leaflet + React-Leaflet (interactive map, OpenStreetMap/CARTO tiles)
 - Framer Motion (subtle transitions)
 - Lucide (icons)
 - Claude Code (AI-assisted engineering)
@@ -101,8 +102,10 @@ SVG — no charting or mapping dependency, so the app is fully self-contained.
 - **Accessible patterns.** Semantic HTML, `meter`/`aria` roles on score bars,
   keyboard-focusable map pins, stretched-link cards (no nested interactives),
   and a reduced-motion-friendly build.
-- **Self-contained map.** The map is a stylised SVG/HTML representation rather
-  than live tiles, so there are no API keys or network dependencies.
+- **Real interactive map.** Neighbourhoods are plotted on a Leaflet map with
+  OpenStreetMap/CARTO tiles; pins recolour by the active data layer and the map
+  recentres on the selected area. Tiles are free and need no API key (they do
+  require a network connection at runtime).
 - **Persistent state.** Saved areas are stored in `localStorage` via a small
   React context, with safe fallbacks when storage is unavailable.
 
@@ -116,8 +119,8 @@ was used to accelerate implementation and iteration.
 ## Status
 
 **Prototype / experiment (WIP).** A working frontend with realistic mock data;
-it is not connected to live data sources, and the map is a stylised
-representation rather than a production mapping integration.
+it is not connected to live data sources. The map is a real Leaflet map, but the
+neighbourhood scores, predictions and alerts plotted on it are illustrative.
 
 ## Running locally
 

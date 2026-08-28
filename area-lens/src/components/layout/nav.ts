@@ -1,9 +1,8 @@
 import {
-  Bookmark,
+  Bell,
+  Compass,
   GitCompareArrows,
-  LayoutDashboard,
-  Map,
-  Wand2,
+  SlidersHorizontal,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -15,9 +14,8 @@ export type NavItem = {
 };
 
 export const NAV: NavItem[] = [
-  { to: '/', label: 'Home', icon: LayoutDashboard, end: true },
-  { to: '/explore', label: 'Explore', icon: Map },
-  { to: '/compare', label: 'Compare', icon: GitCompareArrows },
-  { to: '/recommendations', label: 'For you', icon: Wand2 },
-  { to: '/saved', label: 'Saved', icon: Bookmark },
+  { to: '/', label: 'Explore Map', icon: Compass, end: true },
+  { to: '/recommendations', label: 'Lifestyle Match', icon: SlidersHorizontal },
+  { to: '/compare', label: 'Compare Areas', icon: GitCompareArrows },
+  { to: '/saved', label: 'Saved & Alerts', icon: Bell },
 ];

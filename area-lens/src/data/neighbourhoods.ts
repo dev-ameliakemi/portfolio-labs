@@ -377,6 +377,19 @@ const RAW: RawArea[] = [
   },
 ];
 
+/** Approximate real-world coordinates (Lagos) for the interactive map. */
+const LATLNG: Record<string, [number, number]> = {
+  ikoyi: [6.4526, 3.4326],
+  'lekki-phase-1': [6.4433, 3.4719],
+  yaba: [6.5095, 3.3711],
+  'ikeja-gra': [6.5772, 3.3567],
+  maryland: [6.5686, 3.367],
+  surulere: [6.4989, 3.35],
+  gbagada: [6.5556, 3.3881],
+  magodo: [6.6167, 3.3719],
+  ajah: [6.4698, 3.5852],
+};
+
 const OVERALL_WEIGHTS: Record<MetricKey, number> = {
   safety: 0.12, electricity: 0.11, flood: 0.09, internet: 0.08, traffic: 0.07,
   transport: 0.08, water: 0.06, drainage: 0.05, noise: 0.04, walkability: 0.05,
@@ -422,6 +435,7 @@ export const neighbourhoods: Neighbourhood[] = RAW.map((raw): Neighbourhood => {
     rent: raw.rent,
     rentTrendPct: raw.rentTrendPct,
     coord: raw.coord,
+    latlng: LATLNG[raw.id] ?? [6.5244, 3.3792],
     metrics: buildMetrics(raw.id, raw.scores, raw.trends),
     dailyLiving,
     essentials: raw.essentials,

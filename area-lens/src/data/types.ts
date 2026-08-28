@@ -89,6 +89,8 @@ export type Neighbourhood = {
   rentTrendPct: number;
   /** Position on the stylized map, 0–100 in both axes. */
   coord: { x: number; y: number };
+  /** Real-world position for the interactive map, [latitude, longitude]. */
+  latlng: [number, number];
   metrics: Metric[];
   dailyLiving: DailyLiving[];
   essentials: Essential[];

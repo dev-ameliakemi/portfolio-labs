@@ -14,7 +14,7 @@ import { PredictionList } from '../components/neighbourhood/PredictionList';
 import { CommutePanel } from '../components/neighbourhood/CommutePanel';
 import { DailyLivingPanel } from '../components/neighbourhood/DailyLivingPanel';
 import { NearbyEssentials } from '../components/neighbourhood/NearbyEssentials';
-import { NeighbourhoodMap } from '../components/map/NeighbourhoodMap';
+import { LiveMap } from '../components/map/LiveMap';
 import { NotFoundPage } from './NotFoundPage';
 
 export function AreaDetailsPage() {
@@ -142,13 +142,15 @@ export function AreaDetailsPage() {
             <Sparkline data={rentSeries} width={320} height={56} color="#2563EB" className="mt-4 w-full" />
           </Panel>
 
-          <Panel title="Location" description="Stylised map position">
-            <NeighbourhoodMap
-              neighbourhoods={neighbourhoods}
-              activeLayer="overall"
-              selectedId={n.id}
-              onSelect={(nid) => navigate(`/area/${nid}`)}
-            />
+          <Panel title="Location" description="Where this neighbourhood sits">
+            <div className="h-64 overflow-hidden rounded-xl border border-line">
+              <LiveMap
+                neighbourhoods={neighbourhoods}
+                activeLayer="overall"
+                selectedId={n.id}
+                onSelect={(nid) => navigate(`/area/${nid}`)}
+              />
+            </div>
           </Panel>
         </div>
       </div>

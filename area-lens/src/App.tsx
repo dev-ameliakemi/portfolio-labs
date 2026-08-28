@@ -1,8 +1,8 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { SavedAreasProvider } from './state/SavedAreasContext';
 import { AppShell } from './components/layout/AppShell';
-import { HomePage } from './pages/HomePage';
-import { ExplorePage } from './pages/ExplorePage';
+import { PageContainer } from './components/layout/PageContainer';
+import { MapHomePage } from './pages/MapHomePage';
 import { AreaDetailsPage } from './pages/AreaDetailsPage';
 import { ComparePage } from './pages/ComparePage';
 import { RecommendationsPage } from './pages/RecommendationsPage';
@@ -13,13 +13,12 @@ const router = createBrowserRouter([
   {
     element: <AppShell />,
     children: [
-      { index: true, element: <HomePage /> },
-      { path: 'explore', element: <ExplorePage /> },
-      { path: 'area/:id', element: <AreaDetailsPage /> },
-      { path: 'compare', element: <ComparePage /> },
-      { path: 'recommendations', element: <RecommendationsPage /> },
-      { path: 'saved', element: <SavedPage /> },
-      { path: '*', element: <NotFoundPage /> },
+      { index: true, element: <MapHomePage /> },
+      { path: 'area/:id', element: <PageContainer><AreaDetailsPage /></PageContainer> },
+      { path: 'recommendations', element: <PageContainer><RecommendationsPage /></PageContainer> },
+      { path: 'compare', element: <PageContainer><ComparePage /></PageContainer> },
+      { path: 'saved', element: <PageContainer><SavedPage /></PageContainer> },
+      { path: '*', element: <PageContainer><NotFoundPage /></PageContainer> },
     ],
   },
 ]);
